@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A. Mariammal — resume.ipynb</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0a0d12;
+    --panel: #10141b;
+    --panel-alt: #0d1117;
+    --border: #232a35;
+    --text: #c9d1d9;
+    --text-dim: #6b7583;
+    --green: #7ee787;
+    --cyan: #79c0ff;
+    --amber: #ffb454;
+    --magenta: #d6a0ff;
+    --red: #ff7b72;
+    --prompt: #3fb950;
+    --shadow: 0 20px 60px rgba(0,0,0,0.55);
+  }
+  *{ box-sizing:border-box; }
+  html,body{
+    margin:0; padding:0;
+    background:
+      radial-gradient(1200px 700px at 15% -10%, rgba(63,185,80,0.06), transparent 60%),
+      radial-gradient(1000px 600px at 100% 0%, rgba(121,192,255,0.05), transparent 55%),
+      var(--bg);
+    color: var(--text);
+    font-family: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+    -webkit-font-smoothing: antialiased;
+  }
+  a{ color: var(--cyan); }
+
+  .desktop{
+    min-height:100vh;
+    padding: 40px 16px 80px;
+    display:flex;
+    justify-content:center;
+  }
+
+  .window{
+    width:100%;
+    max-width: 900px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    overflow:hidden;
+  }
+
+  /* ---- title bar ---- */
+  .titlebar{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding: 10px 16px;
+    background: linear-gradient(180deg, #161b22, #10141a);
+    border-bottom: 1px solid var(--border);
+  }
+  .dots{ display:flex; gap:8px; }
+  .dot{ width:12px; height:12px; border-radius:50%; }
+  .dot.r{ background:#ff5f56; }
+  .dot.y{ background:#ffbd2e; }
+  .dot.g{ background:#27c93f; }
+  .titlebar .path{
+    flex:1;
+    text-align:center;
+    font-size:12.5px;
+    color: var(--text-dim);
+    letter-spacing:0.02em;
+  }
+  .titlebar .path b{ color: var(--text); font-weight:500; }
+
+  /* ---- notebook toolbar ---- */
+  .toolbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding: 10px 18px;
+    border-bottom: 1px solid var(--border);
+    background: var(--panel-alt);
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .toolbar .brand{ display:flex; align-items:center; gap:8px; color: var(--text); }
+  .toolbar .brand .badge{
+    width:18px; height:18px; border-radius:4px;
+    background: linear-gradient(135deg, var(--amber), var(--red));
+    display:inline-block;
+  }
+  .kernel{ display:flex; align-items:center; gap:6px; }
+  .kernel .led{ width:7px; height:7px; border-radius:50%; background: var(--green); box-shadow:0 0 6px var(--green); }
+
+  /* ---- notebook body ---- */
+  .notebook{ padding: 22px 20px 30px; }
+
+  .cell{
+    display:grid;
+    grid-template-columns: 74px 1fr;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .prompt{
+    font-size:12px;
+    color: var(--prompt);
+    text-align:right;
+    padding-top: 12px;
+    white-space:nowrap;
+    user-select:none;
+  }
+  .prompt.out{ color: var(--text-dim); }
+
+  .cell-body{
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    border-left: 3px solid #2b3542;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    overflow-x:auto;
+  }
+  .cell-body.active{ border-left-color: var(--green); }
+  .out-body{
+    padding: 10px 16px 14px;
+    margin-bottom: 22px;
+    border: none;
+    background: transparent;
+  }
+
+  .kw{ color:#ff7b72; }
+  .fn{ color:#d2a8ff; }
+  .str{ color: var(--amber); }
+  .com{ color: var(--text-dim); font-style: italic; }
+  .num{ color:#79c0ff; }
+  .key{ color:#79c0ff; }
+  .punc{ color:#8b949e; }
+  code, pre{ font-family:inherit; }
+  pre{ margin:0; white-space:pre-wrap; word-break:break-word; font-size:13px; line-height:1.65; }
+
+  /* markdown-style header cell */
+  .md h1{
+    margin: 0 0 4px;
+    font-size: 22px;
+    color: var(--green);
+    letter-spacing: 0.01em;
+  }
+  .md .role{ color: var(--cyan); font-size:13px; margin-bottom:14px; }
+  .contact-line{ font-size:12.5px; color: var(--text-dim); line-height:1.9; }
+  .contact-line span{ color: var(--text); }
+  .contact-line a{ text-decoration:none; }
+  .contact-line a:hover{ text-decoration:underline; }
+
+  .md h2{
+    font-size:14px;
+    color: var(--magenta);
+    margin: 0 0 2px;
+    letter-spacing:0.03em;
+  }
+  .md .sub{ font-size:12px; color:var(--text-dim); margin-bottom:0; }
+
+  /* dict / table style output */
+  .kv{ display:grid; grid-template-columns: 190px 1fr; gap:4px 14px; font-size:13px; }
+  .kv dt{ color: var(--cyan); }
+  .kv dd{ margin:0; color: var(--text); }
+
+  .df{
+    width:100%;
+    border-collapse: collapse;
+    font-size:12.5px;
+  }
+  .df th{
+    text-align:left;
+    color: var(--text-dim);
+    font-weight:500;
+    border-bottom: 1px solid var(--border);
+    padding: 6px 10px;
+  }
+  .df td{
+    padding: 6px 10px;
+    border-bottom: 1px solid #171c24;
+    color: var(--text);
+  }
+  .df tr:hover td{ background: rgba(126,231,135,0.04); }
+  .pct{ color: var(--green); }
+
+  .tag-row{ display:flex; flex-wrap:wrap; gap:8px; }
+  .tag{
+    font-size:11.5px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    border:1px solid var(--border);
+    background: #131820;
+    color: var(--text);
+  }
+  .tag.g{ color: var(--green); border-color: rgba(126,231,135,0.3); }
+  .tag.c{ color: var(--cyan); border-color: rgba(121,192,255,0.3); }
+  .tag.a{ color: var(--amber); border-color: rgba(255,180,84,0.3); }
+  .tag.m{ color: var(--magenta); border-color: rgba(214,160,255,0.3); }
+
+  .cursor{
+    display:inline-block;
+    width:8px; height:15px;
+    background: var(--green);
+    margin-left:4px;
+    animation: blink 1s steps(1) infinite;
+    vertical-align: -2px;
+  }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  .statusbar{
+    display:flex;
+    justify-content:space-between;
+    padding: 8px 18px;
+    border-top: 1px solid var(--border);
+    background: var(--panel-alt);
+    font-size:11px;
+    color: var(--text-dim);
+  }
+
+  footer.note{
+    text-align:center;
+    color: var(--text-dim);
+    font-size: 11px;
+    margin-top: 18px;
+  }
+
+  @media (max-width: 560px){
+    .cell{ grid-template-columns: 42px 1fr; }
+    .prompt{ font-size:10px; }
+    .kv{ grid-template-columns: 1fr; }
+    .kv dt{ margin-top:6px; }
+    .df{ font-size:11px; }
+    .df th, .df td{ padding:5px 6px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .cursor{ animation:none; }
+  }
+</style>
+</head>
+<body>
+<div class="desktop">
+  <div class="window">
+
+    <div class="titlebar">
+      <div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+      <div class="path"><b>mariammal_resume.ipynb</b> — Jupyter</div>
+      <div style="width:52px"></div>
+    </div>
+
+    <div class="toolbar">
+      <div class="brand"><span class="badge"></span> Python 3 (resume-kernel)</div>
+      <div class="kernel"><span class="led"></span> Kernel ready · Trusted</div>
+    </div>
+
+    <div class="notebook">
+
+      <!-- Header / Markdown cell -->
+      <div class="cell">
+        <div class="prompt">In&nbsp;[1]:</div>
+        <div class="cell-body active md">
+          <h1># A. MARIAMMAL <span class="cursor"></span></h1>
+          <div class="role">## Aspiring Software Professional — VB · .NET · SQL</div>
+          <div class="contact-line">
+            <span class="punc">📍</span> <span>Phase-4, A3-2, VIP Anugragha Villa Homes, Vanniyar Street, Kolapakkam, Chennai – 600128, Tamil Nadu</span><br>
+            <span class="punc">📞</span> <span>+91 90254 33792</span><br>
+            <span class="punc">✉</span> <a href="mailto:mariarumugam1993@gmail.com">mariarumugam1993@gmail.com</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Career objective -->
+      <div class="cell">
+        <div class="prompt">In&nbsp;[2]:</div>
+        <div class="cell-body">
+<pre><span class="kw">print</span>(career_objective)</pre>
+        </div>
+      </div>
+      <div class="cell">
+        <div class="prompt out">Out[2]:</div>
+        <div class="cell-body out-body">
+          <pre style="color:var(--text)">To secure a challenging position in a reputed organization where I can effectively utilize
+my knowledge, skills, and abilities for professional growth while contributing to the
+success of the organization.
+
+A dedicated and enthusiastic graduate with strong technical knowledge and problem-solving
+skills. Possess a keen interest in learning new technologies and applying them effectively
+in a professional environment.</pre>
+        </div>
+      </div>
+
+      <!-- Technical skills -->
+      <div class="cell">
+        <div class="prompt">In&nbsp;[3]:</div>
+        <div class="cell-body">
+<pre><span class="kw">import</span> skills
+
+<span class="fn">skills</span>.<span class="fn">summary</span>()</pre>
+        </div>
+      </div>
+      <div class="cell">
+        <div class="prompt out">Out[3]:</div>
+        <div class="cell-body out-body">
+          <dl class="kv">
+            <dt>operating_systems</dt><dd class="tag-row">
+              <span class="tag c">Windows XP</span><span class="tag c">Windows 7</span>
+            </dd>
+            <dt>languages</dt><dd class="tag-row">
+              <span class="tag g">Visual Basic (VB)</span><span class="tag g">.NET</span>
+            </dd>
+            <dt>web</dt><dd class="tag-row">
+              <span class="tag a">HTML</span>
+            </dd>
+            <dt>databases</dt><dd class="tag-row">
+              <span class="tag m">SQL</span><span class="tag m">MS Access</span>
+            </dd>
+          </dl>
+        </div>
+      </div>
+
+      <!-- Academic project -->
+      <div class="cell">
+        <div class="prompt">In&nbsp;[4]:</div>
+        <div class="cell-body">
+<pre><span class="kw">class</span> <span class="fn">AcademicProject</span>:
+    name       = <span class="str">"Bank Management System"</span>
+    duration   = <span class="str">"6 months"</span>
+    frontend   = <span class="str">"Visual Basic 6.0"</span>
+    backend    = <span class="str">"MS Access"</span>
+    description = <span class="str">"Manages customer accounts, transactions, and banking operations."</span>
+
+<span class="fn">AcademicProject</span>.<span class="fn">describe</span>()</pre>
+        </div>
+      </div>
+      <div class="cell">
+        <div class="prompt out">Out[4]:</div>
+        <div class="cell-body out-body">
+          <dl class="kv">
+            <dt>project</dt><dd>Bank Management System</dd>
+            <dt>duration</dt><dd>6 months</dd>
+            <dt>frontend</dt><dd>Visual Basic 6.0</dd>
+            <dt>backend</dt><dd>MS Access</dd>
+            <dt>description</dt><dd>Developed a system to efficiently manage customer accounts, transactions, and banking operations using Visual Basic and MS Access.</dd>
+          </dl>
+        </div>
+      </div>
+
+      <!-- Education -->
+      <div class="cell">
+        <div class="prompt">In&nbsp;[5]:</div>
+        <div class="cell-body">
+<pre><span class="fn">education</span>.<span class="fn">head</span>()  <span class="com"># sorted most recent first</span></pre>
+        </div>
+      </div>
+      <div class="cell">
+        <div class="prompt out">Out[5]:</div>
+        <div class="cell-body out-body">
+          <table class="df">
+            <thead>
+              <tr><th>qualification</th><th>institution</th><th>year</th><th>score</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>B.Sc. (Final Year)</td><td>NMSSVN College of Arts &amp; Science, Nagamalai, Madurai</td><td>2013–2014</td><td class="pct">83%</td></tr>
+              <tr><td>B.Sc. (Second Year)</td><td>NMSSVN College of Arts &amp; Science, Nagamalai, Madurai</td><td>2012–2013</td><td class="pct">82%</td></tr>
+              <tr><td>B.Sc. (First Year)</td><td>NMSSVN College of Arts &amp; Science, Nagamalai, Madurai</td><td>2011–2012</td><td class="pct">82%</td></tr>
+              <tr><td>Higher Secondary (HSC)</td><td>Holy Family Girls Higher Secondary School, Madurai</td><td>2010–2011</td><td class="pct">77%</td></tr>
+              <tr><td>SSLC</td><td>Holy Family Girls Higher Secondary School, Madurai</td><td>2008–2009</td><td class="pct">86%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Co-curricular + languages + hobbies -->
+      <div class="cell">
+        <div class="prompt">In&nbsp;[6]:</div>
+        <div class="cell-body">
+<pre><span class="fn">profile</span>.<span class="fn">extras</span>()</pre>
+        </div>
+      </div>
+      <div class="cell">
+        <div class="prompt out">Out[6]:</div>
+        <div class="cell-body out-body">
+          <dl class="kv">
+            <dt>co_curricular</dt>
+            <dd>Presented a paper on Nanotechnology at Arunachalam University, Kanyakumari; participated in a PHP Workshop conducted by the MCA Department, SVN College, Madurai.</dd>
+            <dt>languages_known</dt>
+            <dd class="tag-row"><span class="tag c">Tamil</span><span class="tag c">English</span></dd>
+            <dt>hobbies</dt>
+            <dd class="tag-row">
+              <span class="tag">Arts &amp; crafts</span>
+              <span class="tag">Browsing the internet</span>
+              <span class="tag">Listening to music</span>
+              <span class="tag">Team activities &amp; social events</span>
+            </dd>
+          </dl>
+        </div>
+      </div>
+
+      <!-- Declaration - markdown cell -->
+      <div class="cell">
+        <div class="prompt">In&nbsp;[7]:</div>
+        <div class="cell-body md">
+          <h2>## Declaration</h2>
+          <p class="sub" style="margin-top:8px; line-height:1.7;">I hereby declare that the information furnished above is true and correct to the best of my knowledge and belief.</p>
+          <p class="sub" style="margin-top:10px;">Place: <span style="color:var(--text)">Chennai</span> &nbsp;·&nbsp; Date: <span style="color:var(--text-dim)">_____________</span> &nbsp;·&nbsp; <span style="color:var(--text)">(A. MARIAMMAL)</span></p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="statusbar">
+      <span>Python 3.11.4</span>
+      <span>Ln 1, Col 1 · UTF-8 · resume-kernel</span>
+    </div>
+  </div>
+</div>
+<footer class="note">rendered locally · not connected to the internet</footer>
+</body>
+</html>
